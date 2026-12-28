@@ -164,6 +164,9 @@ Art.gate = (c, z, title) => {
     for (const d of [-1, 1]) { const x = d * 1.85; box(c, x - .15, -2.1, .3, 2.1, '#8d6238', .06); for (let i = 0; i < 7; i++) line(c, [[x - .13, -.2 - i * .28], [x + .13, -.27 - i * .28]], .035, '#5e3d20'); }
     box(c, -2.2, -2.2, 4.4, .2, '#8d6238', .05); sign(c, title, -1.78, 3, '#f0dcae', '#25602a');
     for (let i = 0; i < 12; i++) leaf(c, -2.1 + i * .37, -2.17, .32, i % 2 ? -.7 : -2.3, i % 3 ? '#479b48' : '#2f7d3b'); for (const x of [-1.5, -.6, .4, 1.3]) dot(c, x, -2.12, .13, x > 0 ? '#ff8f1f' : '#f8d12c', .035);
+  } else if (z === 3) {
+    for (const d of [-1, 1]) { const x = d * 1.95; poly(c, [[x - .5, 0], [x - .46, -1.1], [x - .3, -2.05], [x + .28, -2.1], [x + .44, -1], [x + .5, 0]], '#b98a68', .06); for (const y of [-.4, -.9, -1.45]) line(c, [[x - .36, y], [x + .32, y + .03]], .035, '#8a6248'); poly(c, [[x - .14, -2.06], [x + .12, -2.07], [x + .2, 0], [x - .2, 0]], '#4bb7cc', .04); line(c, [[x - .04, -1.9], [x - .05, -1.1]], .04, '#e4fafc'); line(c, [[x + .06, -1.2], [x + .07, -.4]], .04, '#e4fafc'); dot(c, x, -.05, .3, '#f4fdfd', .035, .13); }
+    sign(c, title, -1.72, 3, '#1d6f86', '#eafaff');
   } else {
     for (const d of [-1, 1]) { const x = d * 1.95; let w = .5; for (let i = 0; i < 5; i++, w -= .045) blob(c, [[x - w, -.02 - i * .4], [x - w + .04, -.4 - i * .4], [x + w - .05, -.42 - i * .4], [x + w, -.05 - i * .4]], i % 2 ? '#b98258' : '#cc9566', .05); }
     sign(c, title, -1.7, 3, '#5a3826', '#ffd98a');
@@ -171,6 +174,7 @@ Art.gate = (c, z, title) => {
   }
 };
 Art.wall = (c, z) => {
+  if (z === 3) return Art.khuzama(c);
   if (z === 0) { box(c, -.55, -.95, 1.1, .97, MUD, 0); line(c, [[-.55, 0], [.55, 0]], .05); crenel(c, -.5, -.95, 1); line(c, [[-.5, -.7], [.5, -.7]], .025, MUDD); tris(c, -.32, -.42, 5); }
   else if (z === 1) { shadow(c, 1); for (const x of [-.4, 0, .4]) box(c, x - .06, -.62, .12, .6, '#fff4dc', .04); line(c, [[-.5, -.44], [.5, -.44]], .08, '#f2641f'); line(c, [[-.5, -.2], [.5, -.2]], .08, '#2f7d3b'); }
   else if (z === 2) { blob(c, [[-.58, 0], [-.55, -.5], [-.3, -.74], [0, -.64], [.3, -.76], [.56, -.5], [.58, 0]], '#2f7d3b'); for (const [x, y] of [[-.3, -.4], [.05, -.3], [.3, -.48]]) dot(c, x, y, .07, '#ff8f1f', .03); }
@@ -208,3 +212,77 @@ Art.zahr = c => { for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.57; dot
 Art.honey = c => { c.beginPath(); c.roundRect(-.22, -.5, .44, .48, .11); ink(c, '#f0a020', .05); box(c, -.2, -.36, .4, .2, '#fff4dc', .03); for (const x of [-.09, .05]) { c.beginPath(); for (let i = 0; i < 6; i++) c.lineTo(x + Math.cos(i * 1.047) * .06, -.26 + Math.sin(i * 1.047) * .06); c.closePath(); ink(c, '#f8b72c', .02); } box(c, -.2, -.6, .4, .13, '#b5321f', .04); };
 Art.flag = (c, col) => { line(c, [[0, 0], [0, -1.15]], .06, '#5b3a1c'); poly(c, [[0, -1.13], [.58, -1.0], [0, -.72]], col, .045); };
 Art.warn = c => { line(c, [[0, 0], [0, -.4]], .06, '#5b3a1c'); poly(c, [[0, -1.02], [.36, -.4], [-.36, -.4]], '#f8d12c', .055); line(c, [[0, -.8], [0, -.62]], .07); dot(c, 0, -.5, .04, INK); };
+
+/* ---------- هشام: ترنج بشماغ ---------- */
+SKINS.push({ id: 'hisham', name: 'أبو شماغ', cost: -1, col: '#ffd93a', sh: '#e2a51a', hi: '#fff3b0', rx: .34, ry: .4, bump: .05, tip: 0, shem: 1 });
+{
+  const base = Art.char;
+  Art.char = (c, id, o) => {
+    base(c, id, o); if (id !== 'hisham') return;
+    // شماغ وعقال
+    blob(c, [[-.38, -.62], [-.36, -.86], [-.16, -1.02], [.16, -1.02], [.36, -.86], [.38, -.62], [.42, -.34], [.3, -.36], [.28, -.7], [0, -.78], [-.28, -.7], [-.3, -.36], [-.42, -.34]], '#fff8ee', .05);
+    for (const [x, y] of [[-.26, -.84], [-.13, -.93], [0, -.96], [.13, -.93], [.26, -.84], [-.34, -.66], [.34, -.66], [-.36, -.5], [.36, -.5], [-.18, -.82], [0, -.86], [.18, -.82]]) poly(c, [[x, y - .035], [x + .035, y], [x, y + .035], [x - .035, y]], '#d1322a', 0);
+    curve(c, [-.31, -.85], [0, -1.0], [.31, -.85], .055, '#1d1412'); curve(c, [-.3, -.79], [0, -.94], [.3, -.79], .05, '#1d1412');
+  };
+}
+
+/* ---------- ناس وأشياء من الديرة ---------- */
+Art.man = c => { // راعي البسطة
+  shadow(c, .7); poly(c, [[-.2, -.74], [.2, -.74], [.3, -.04], [-.3, -.04]], '#fffaf0'); line(c, [[0, -.7], [0, -.4]], .025, '#cdbf9f');
+  curve(c, [-.2, -.66], [-.38, -.62], [-.4, -.84], .085, '#fffaf0'); curve(c, [-.2, -.68], [-.4, -.6], [-.4, -.86], .03); dot(c, -.4, -.9, .055, '#b9794c', .03); curve(c, [.2, -.66], [.36, -.5], [.26, -.36], .06);
+  dot(c, 0, -.92, .17, '#b9794c', .045, .18); poly(c, [[-.1, -.86], [.1, -.86], [.07, -.74], [-.07, -.74]], '#3a2a20', 0); for (const d of [-1, 1]) dot(c, d * .06, -.94, .022, INK);
+  blob(c, [[-.22, -.72], [-.24, -1], [-.1, -1.16], [.1, -1.16], [.24, -1], [.22, -.72], [.15, -.76], [.15, -.98], [0, -1.04], [-.15, -.98], [-.15, -.76]], '#fff8ee', .04);
+  for (const [x, y] of [[-.18, -.9], [.18, -.9], [-.1, -1.08], [.1, -1.08], [0, -1.1]]) dot(c, x, y, .022, '#d1322a'); curve(c, [-.19, -1.02], [0, -1.12], [.19, -1.02], .045, '#1d1412');
+};
+Art.dallah = c => { // دلة وفناجيل على زولية
+  poly(c, [[-.46, -.02], [-.34, -.32], [.34, -.32], [.46, -.02]], '#b5321f', .045); for (let i = 0; i < 6; i++) poly(c, [[-.3 + i * .12, -.17], [-.24 + i * .12, -.25], [-.18 + i * .12, -.17], [-.24 + i * .12, -.09]], i % 2 ? '#f8d12c' : '#fff4dc', 0);
+  blob(c, [[-.14, -.16], [-.2, -.34], [-.08, -.52], [-.1, -.7], [.08, -.7], [.06, -.52], [.18, -.34], [.12, -.16]], '#dfae3a', .045); poly(c, [[-.1, -.7], [0, -.92], [.08, -.7]], '#dfae3a', .04); curve(c, [.1, -.6], [.34, -.56], [.16, -.28], .05, '#8a641a'); poly(c, [[-.1, -.62], [-.34, -.7], [-.12, -.5]], '#dfae3a', .04);
+  for (const x of [-.3, .3]) { poly(c, [[x - .07, -.2], [x + .07, -.2], [x + .04, -.08], [x - .04, -.08]], '#fffdf4', .03); }
+};
+Art.hstall = c => { Art.stall(c); box(c, -.62, -1.44, 1.24, .3, '#2f7d3b', .05); c.fillStyle = '#fff6d6'; c.font = '800 .22px "Baloo Bhaijaan 2", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'rtl'; c.fillText('بسطة هشام', 0, -1.28); };
+Art.qasr = c => { // قصر طين ببرج
+  shadow(c, 2); box(c, -.92, -1, 1.84, .98, MUD); poly(c, [[.3, 0], [.38, -1.5], [.84, -1.5], [.92, 0]], MUDL); poly(c, [[.66, 0], [.66, -1.48], [.83, -1.48], [.91, 0]], MUDD, 0); crenel(c, -.92, -1, 1.24); crenel(c, .36, -1.5, .5, MUDL);
+  tris(c, .46, -1.2, 3, .11); tris(c, .46, -.9, 3, .11); tris(c, -.76, -.72, 7); box(c, -.44, -.56, .38, .54, '#6b3f20'); for (const y of [-.44, -.28, -.13]) line(c, [[-.42, y], [-.08, y]], .025, '#d9a566'); for (const x of [-.78, .02]) poly(c, [[x, -.3], [x, -.44], [x + .07, -.52], [x + .14, -.44], [x + .14, -.3]], '#3b2416', .03);
+};
+Art.fall = c => { // شلال من الشعيب
+  Art.cliff(c); poly(c, [[-.42, -1.2], [-.1, -1.22], [0, -.02], [-.56, -.02]], '#4bb7cc', .04); for (const x of [-.34, -.24, -.14]) line(c, [[x, -1.12], [x - .02, -.7]], .035, '#e4fafc'); for (const x of [-.4, -.2, -.06]) line(c, [[x, -.55], [x - .02, -.16]], .035, '#e4fafc'); for (const [x, r] of [[-.56, .13], [-.34, .16], [-.08, .14], [.08, .1]]) dot(c, x, -.05, r, '#f4fdfd', .03, r * .6);
+};
+Art.khuzama = c => { shadow(c, .7); for (const [x, h, l] of [[-.26, .4, -.05], [-.12, .56, -.02], [.04, .48, .02], [.18, .6, .04], [.3, .42, .07]]) { line(c, [[x, 0], [x + l, -h]], .035, '#4a8a3f'); for (let i = 0; i < 4; i++) dot(c, x + l, -h - .02 + i * .075, .055 - i * .004, i % 2 ? '#a77bd0' : '#8a5bbd', .02, .045); } leaf(c, -.1, -.03, .2, -2.5, '#5aa845'); leaf(c, .12, -.03, .2, -.6, '#5aa845'); };
+Art.wabr = c => { Art.rock(c); blob(c, [[-.18, -.6], [-.2, -.82], [0, -.92], [.16, -.86], [.3, -.74], [.2, -.58]], '#8d6a4a', .04); dot(c, .16, -.78, .022, INK); dot(c, .02, -.9, .05, '#6f5038', .03); };
+Art.bike = (c, f) => { // دباب
+  shadow(c, 1.2); wheel(c, -.36, .2); wheel(c, .38, .2); line(c, [[-.36, -.2], [-.02, -.32], [.38, -.2]], .06, '#444'); poly(c, [[-.34, -.42], [.02, -.4], [.24, -.54], [.3, -.36], [-.06, -.28]], '#d1322a', .045); line(c, [[.38, -.2], [.24, -.66]], .055, '#444'); line(c, [[.2, -.68], [.34, -.68]], .05);
+  poly(c, [[-.26, -.44], [-.2, -.86], [.02, -.86], [.02, -.42]], '#fffaf0', .045); line(c, [[0, -.76], [.24, -.66]], .075, '#fffaf0'); line(c, [[0, -.72], [.24, -.63]], .025); dot(c, -.06, -1, .15, '#2f7d3b', .045); poly(c, [[-.02, -1.05], [.09, -1.04], [.09, -.94], [0, -.94]], '#8fcbd6', .025); dot(c, .46, -.5, .045, '#ffe88a', .025);
+};
+Art.card = c => { box(c, -.21, -.56, .42, .54, '#fff4dc', .05); box(c, -.15, -.5, .3, .26, '#2f9bb0', .025); poly(c, [[-.15, -.24], [-.03, -.42], [.05, -.32], [.1, -.38], [.15, -.24]], '#d29a62', .02); for (const y of [-.17, -.1]) line(c, [[-.13, y], [.13, y]], .025, '#a87443'); };
+
+/* ---------- ملصق البداية: الحريق تحت جبال طويق ---------- */
+Art.scene = (c, W, H, t, dusk) => { // بوحدة البكسل، الأرض عند H
+  const g = c.createLinearGradient(0, 0, 0, H); (dusk ? ['#3f4d8f', '#e8785a', '#ffd08a'] : ['#59b8cf', '#a9dfe0', '#ffe9b8']).forEach((k, i) => g.addColorStop(i * .42, k)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const u = H / 5.4, sx = W * .8, sy = H * .3; const r = c.createRadialGradient(sx, sy, 0, sx, sy, u * 2.4); r.addColorStop(0, 'rgba(255,244,190,.95)'); r.addColorStop(.2, 'rgba(255,232,150,.5)'); r.addColorStop(1, 'rgba(255,232,150,0)'); c.fillStyle = r; c.fillRect(0, 0, W, H); c.fillStyle = '#fff4c0'; c.beginPath(); c.arc(sx, sy, u * .42, 0, 7); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.75)'; for (const [x, y, s] of [[.1, .16, 1], [.46, .1, .7], [.95, .2, .9]]) { const X = ((x * W + t * 6 * s) % (W + u * 3)) - u * 1.2; c.beginPath(); for (const [a, b, q] of [[0, 0, .3], [.35, -.12, .38], [.75, 0, .32], [1.05, .06, .2]]) { c.moveTo(X + a * u * s + q * u * s, y * H + b * u * s); c.arc(X + a * u * s, y * H + b * u * s, q * u * s, 0, 7); } c.fill(); }
+  const ridge = (y, h, col, lineC, seed, step) => { // حافة طويق: جبال مسطحة الراس
+    c.beginPath(); c.moveTo(-9, H); let x = -9, i = 0; const tops = []; while (x < W + 40) { const q = Math.abs(Math.sin(seed + i * 2.3)), top = y - h * (.45 + q * .55), w = step * (.7 + Math.abs(Math.sin(seed * 3 + i)) * .8); c.lineTo(x, y - h * .12); c.lineTo(x + w * .13, top + h * .18); c.lineTo(x + w * .18, top); c.lineTo(x + w * .74, top + h * .03); c.lineTo(x + w * .8, top + h * .22); c.lineTo(x + w, y - h * .12); tops.push([x + w * .2, x + w * .76, top]); x += w; i++; }
+    c.lineTo(W + 9, H); c.closePath(); c.fillStyle = col; c.fill(); c.lineWidth = u * .045; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke(); c.strokeStyle = lineC; c.lineWidth = u * .035; for (const [a, b, p] of tops) for (let k = 1; k < 4; k++) { c.beginPath(); c.moveTo(a - k * u * .03, p + k * h * .13); c.lineTo(b - (k % 2) * u * .25, p + k * h * .13 + u * .02); c.stroke(); }
+  };
+  ridge(H * .72, H * .42, dusk ? '#a8637a' : '#cfa98d', dusk ? '#8a4c66' : '#b48b70', 1.7, u * 3.1); ridge(H * .8, H * .27, dusk ? '#c0704f' : '#c98f60', '#94603a', 4.1, u * 2.3);
+  const at = (k, x, y, s, fl) => { c.save(); c.translate(x, y); c.scale(fl ? -s : s, s); Art[k](c, 0); c.restore(); };
+  c.fillStyle = '#3d8a40'; c.strokeStyle = INK; c.lineWidth = u * .045; c.beginPath(); c.moveTo(-9, H); for (let x = -9; x < W + u; x += u * .55) c.quadraticCurveTo(x + u * .27, H * .77 - Math.abs(Math.sin(x * 3)) * u * .22, x + u * .55, H * .83); c.lineTo(W + 9, H); c.fill(); c.stroke();
+  const n = Math.ceil(W / (u * 1.02)), K = ['palm', 'house', 'palm', 'citrus', 'qasr', 'palm', 'citrus', 'house', 'palm']; for (let i = -1; i <= n; i++) at(K[((i % 9) + 9) % 9], i * u * 1.02 + u * .3, H * .9 - (i % 2) * u * .05, u * .92);
+  c.fillStyle = '#e0b277'; c.fillRect(0, H * .895, W, H); c.fillStyle = INK; c.fillRect(0, H * .893, W, u * .045); c.fillStyle = '#cf9a5c'; for (let i = 0; i < W / u * 2; i++) c.fillRect((i * 97.3) % W, H * .92 + (i * 31 % 10) / 10 * H * .07, u * .16, u * .035);
+};
+
+/* ---------- هشام: ثوب وطاقية ---------- */
+Art.boy = (c, f = 0) => { // f: 0 واقف، 1 يلوّح، 2 ينط
+  shadow(c, .62); const up = f === 2 ? -.12 : 0; c.save(); c.translate(0, up);
+  for (const d of [-1, 1]) { dot(c, d * .11, -.03, .1, '#7a4a2a', .035, .05); }
+  poly(c, [[-.17, -.6], [.17, -.6], [.26, -.06], [-.26, -.06]], '#fffdf6', .05); line(c, [[0, -.58], [0, -.36]], .025, '#c9bb9a'); poly(c, [[.08, -.58], [.17, -.6], [.25, -.08], [.14, -.08]], '#e9dfc8', 0); poly(c, [[-.17, -.6], [.17, -.6], [.26, -.06], [-.26, -.06]], null, .05);
+  const arm = (d, a) => { const p = a ? [[d * .16, -.52], [d * .34, -.6], [d * (f === 1 ? .42 : .36), -.86]] : [[d * .16, -.52], [d * .3, -.42], [d * .28, -.26]]; curve(c, ...p, .13); curve(c, ...p, .08, '#fffdf6'); dot(c, p[2][0], p[2][1], .055, '#c98b5c', .03); };
+  arm(-1, f === 2); arm(1, f > 0);
+  dot(c, -.235, -.78, .05, '#c98b5c', .035); dot(c, .235, -.78, .05, '#c98b5c', .035); dot(c, 0, -.8, .235, '#d79a6a', .05, .225);
+  // الطاقية
+  c.beginPath(); c.moveTo(-.215, -.875); c.quadraticCurveTo(-.2, -1.09, 0, -1.09); c.quadraticCurveTo(.2, -1.09, .215, -.875); c.quadraticCurveTo(0, -.95, -.215, -.875); c.closePath(); ink(c, '#fffdf6', .045);
+  for (const [x, y] of [[-.12, -.96], [0, -.98], [.12, -.96], [-.07, -1.03], [.07, -1.03]]) poly(c, [[x, y - .025], [x + .025, y], [x, y + .025], [x - .025, y]], '#c9b98e', 0);
+  for (const d of [-1, 1]) { if (f === 2) curve(c, [d * .09 - .045, -.78], [d * .09, -.83], [d * .09 + .045, -.78], .032); else { dot(c, d * .09, -.79, .038, INK, 0, .046); dot(c, d * .09 - .012, -.805, .013, '#fff'); } line(c, [[d * .05, -.865], [d * .14, -.87]], .03); dot(c, d * .15, -.725, .035, 'rgba(226,84,48,.4)', 0, .022); }
+  c.beginPath(); c.moveTo(-.07, -.715); c.quadraticCurveTo(0, -.63, .07, -.715); c.closePath(); ink(c, '#8c2a1c', .025); c.restore();
+};
+Art.name = (c, t) => { box(c, -.44, -.36, .88, .34, '#f8d12c', .045); c.fillStyle = INK; c.font = '800 .27px "Baloo Bhaijaan 2", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'rtl'; c.fillText(t, 0, -.175); };

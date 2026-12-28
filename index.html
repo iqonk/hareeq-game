@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>لعبة ترنج الحريق</title>
-<meta name="description" content="ساعد الترنج يعبر الحريق: من سوق المفيجر، لمهرجان الحمضيات، لمزارع نعام، لين درب عجلان. شوف وين توصل.">
+<meta name="description" content="ساعد الترنج يعبر الحريق: من سوق المفيجر لين درب عجلان. شوف وين توصل.">
+<meta name="author" content="يقظ استوديو">
 <meta name="theme-color" content="#103026">
 <meta property="og:title" content="لعبة ترنج الحريق">
 <meta property="og:description" content="من سوق المفيجر لين درب عجلان. شوف وين توصل!">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://iqonk.github.io/hareeq-game/">
-<meta property="og:image" content="https://iqonk.github.io/hareeq-game/share.jpg">
+<meta property="og:url" content="https://trunj.web.app/">
+<meta property="og:image" content="https://trunj.web.app/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
@@ -37,9 +38,9 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-act
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 input{min-width:0;width:100%;min-height:54px;border-radius:16px;border:3px solid var(--leaf2);background:var(--cream);color:var(--ink);padding:4px 14px;user-select:text;-webkit-user-select:text}input::placeholder{color:#7d6a58}
 #chal,#beat{margin:0;background:var(--org);border-radius:14px;padding:8px 14px;font-weight:700;text-align:center;color:#fff}
-#road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:14px;line-height:1.2;color:#b9d2bf}
+#road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:13px;line-height:1.2;color:#b9d2bf}
 #road li{position:relative;padding-top:22px}#road li::before{content:"";position:absolute;top:2px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--leaf2);border:2px solid #6d947d;z-index:1}#road li+li::after{content:"";position:absolute;top:9px;right:-50%;width:100%;border-top:3px dotted #6d947d}#road li.on{color:var(--cream)}#road li.on::before{background:var(--yel);border-color:var(--yel)}
-#skins{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#skins button{background:var(--leaf2);border:3px solid transparent;border-radius:14px;padding:4px 0 5px;font-size:13px;line-height:1.1;display:grid;justify-items:center}#skins button.on{border-color:var(--yel)}#skins canvas{width:min(100%,60px)}
+#skins{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}#skins button{background:var(--leaf2);border:3px solid transparent;border-radius:14px;padding:4px 0 5px;font-size:12.5px;line-height:1.1;display:grid;justify-items:center}#skins button.on{border-color:var(--yel)}#skins canvas{width:min(100%,60px)}
 .stats{display:flex;justify-content:space-between;color:#cfe2d2}.stats b{color:var(--yel);font-size:20px}
 #hud{pointer-events:none;position:fixed;inset:max(10px,env(safe-area-inset-top)) 12px auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:start}
 #hud>div:nth-child(2){text-align:center;line-height:1}#score{font:400 58px/1 Rakkas,serif;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}#lvl{display:inline-block;margin-top:2px;background:var(--ink);padding:3px 12px 4px;border-radius:99px;font-weight:700;font-size:15px}
@@ -55,6 +56,13 @@ h2{font-weight:800;font-size:32px;line-height:1.2;margin:0;color:var(--yel)}p{ma
 .menuMute{position:absolute;inset:12px auto auto 14px}
 @media (max-height:700px){#juice{width:84px;height:62px}.sheet{gap:9px;padding-top:12px}#title{font-size:48px}.btn,input{min-height:48px}}
 @media (prefers-reduced-motion:reduce){#toast,#hint{transition:none}}
+#nerr{color:#ffb38f;font-weight:700;margin:0;line-height:1.2}#nerr:empty{display:none}input.bad{border-color:var(--org)}.btn small{font-weight:500;font-size:14px;opacity:.9}#boardS{height:86%;max-height:86%;grid-template-rows:auto auto auto 1fr auto}#cardsS{max-height:88%}
+.task{display:flex;justify-content:space-between;gap:10px;background:#0b241c;border-radius:12px;padding:6px 14px;font-size:16px}.task b{color:var(--yel);direction:ltr}.copy{font-size:13px;color:#a9c6b2;text-align:center;line-height:1.5}#say{color:#cfe2d2}.slim{min-height:44px;font-size:17px;background:none;box-shadow:none;text-decoration:underline;padding:0}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#tabs button{min-height:44px;border-radius:12px;background:var(--leaf2);font-weight:700;font-size:15px;padding:2px}#tabs [aria-pressed=true]{background:var(--yel);color:var(--ink)}#rows{overflow:auto}#rows li{align-items:center;gap:8px}#rows span{flex:1}#rows canvas{width:36px;height:36px}#rows .me{background:var(--leaf2);border-radius:10px}
+#cards{list-style:none;margin:0;padding:0;display:grid;gap:8px}#cards li{background:#0b241c;color:#86a894;border-radius:14px;padding:8px 14px}#cards li.has{background:var(--cream);color:var(--ink)}#cards b{font-size:19px}
+#menu{border-top:0;max-height:none;border-radius:0;box-shadow:0 -4px 0 var(--ink);max-width:520px;border:0;padding-top:12px;gap:9px}#title{font-size:clamp(46px,min(15vw,9.5vh),96px);padding-top:8px}
+@media (max-height:760px){#menu .btn,#menu input{min-height:46px;font-size:18px}#menu{gap:7px;padding-top:9px;padding-bottom:8px}#skins canvas{width:44px}.stats b{font-size:17px}}@media (max-height:660px){#menu .stats{display:none}#road{font-size:12px}}
+@media (min-width:901px){#title{left:42%;right:8%;top:9vh}}
 </style>
 </head>
 <body>
@@ -72,11 +80,15 @@ h2{font-weight:800;font-size:32px;line-height:1.2;margin:0;color:var(--yel)}p{ma
 
 <section class="sheet" id="menu">
   <p id="chal" hidden></p>
-  <ol id="road"><li>سوق المفيجر</li><li>مهرجان الحمضيات</li><li>مزارع نعام</li><li>درب عجلان</li></ol>
-  <div class="row"><input id="nick" maxlength="14" placeholder="اكتب اسمك" aria-label="اسمك" autocomplete="off"><button class="btn go" id="go">يلا نلعب</button></div>
+  <ol id="road"><li>سوق المفيجر</li><li>مهرجان الحمضيات</li><li>مزارع نعام</li><li>شعاب الحريق</li><li>درب عجلان</li></ol>
+  <div class="row"><input id="nick" maxlength="14" placeholder="اكتب لقبك" aria-label="لقبك" aria-describedby="nerr" autocomplete="off"><button class="btn go" id="go">يلا نلعب</button></div>
+  <p id="nerr" role="alert"></p>
+  <button class="btn hot" id="daily">تحدي اليوم <small>نفس الدرب للكل</small></button>
+  <div class="task"><span id="task"></span><b id="taskP"></b></div>
   <div id="skins"></div>
   <div class="stats"><span>أبعد مكان <b id="best">0</b></span><span>زهر الترنج <b id="tot">0</b></span></div>
-  <button class="btn" id="openB">لوحة الأبطال</button>
+  <div class="row"><button class="btn" id="openB">لوحة الصدارة</button><button class="btn" id="openC">البطاقات <small id="cn"></small></button></div>
+  <p class="copy">© 2026 يقظ استوديو. جميع الحقوق محفوظة</p>
 </section>
 
 <section class="sheet" id="over" hidden>
@@ -86,19 +98,31 @@ h2{font-weight:800;font-size:32px;line-height:1.2;margin:0;color:var(--yel)}p{ma
   <div class="big"><div><b id="fs">0</b>وصلت</div><div><b id="fb">0</b>أبعد شي</div><div><b id="fz">0</b>زهر</div></div>
   <p>وقفت عند <span id="where"></span> <span id="rec">رقم جديد!</span></p>
   <button class="btn go" id="again">مرة ثانية</button>
-  <div class="row"><button class="btn hot" id="share">تحدَّ خويك</button><button class="btn" id="home">الرئيسية</button></div>
+  <p id="say"></p>
+  <div class="row"><button class="btn hot" id="share">تحدَّ خويك</button><button class="btn" id="overB">الصدارة</button></div>
+  <button class="btn slim" id="home">الرئيسية</button>
+  <p class="copy">© 2026 يقظ استوديو</p>
   <input id="link" readonly hidden dir="ltr" aria-label="رابط التحدي">
 </section>
 
 <section class="sheet" id="boardS" hidden>
-  <h2>لوحة الأبطال</h2><p>أحسن عشر محاولات على هذا الجهاز</p>
-  <ol id="rows"></ol><button class="btn" id="backB">رجوع</button>
+  <h2>لوحة الصدارة</h2>
+  <div id="tabs"><button data-t="d">اليوم</button><button data-t="w">الأسبوع</button><button data-t="a">كل الأيام</button><button data-t="m">جهازي</button></div>
+  <p id="bnote"></p><ol id="rows"></ol><button class="btn" id="backB">رجوع</button>
+</section>
+
+<section class="sheet" id="cardsS" hidden>
+  <h2>بطاقات الحريق</h2><ul id="cards"></ul>
+  <p class="copy">المعلومات من سعوديبيديا وصحيفة الجزيرة وسبق والشرق الأوسط. الأصوات الناطقة مولّدة بنموذج OpenVoiceOS (CC BY-NC-SA 4.0).<br>تطوير وتصميم: يقظ استوديو © 2026</p>
+  <button class="btn" id="backC">رجوع</button>
 </section>
 
 <div id="pauseS" hidden><h2>وقفنا شوي</h2><button class="btn go" id="resume">كمّل</button><button class="btn" id="quit">الرئيسية</button></div>
 <div id="hint">المس الشاشة تنط قدّام، واسحب يمين أو يسار أو ورا</div>
 <div id="toast" role="status"><b></b><span></span></div>
+<script>window.NET={key:"AIzaSyCYL7uSeI2XtpS_Ku7fxTvhtrnjsf2WmmA",db:"https://hareeq-game-default-rtdb.firebaseio.com"}</script>
 <script src="art.js"></script>
+<script src="live.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
