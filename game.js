@@ -277,7 +277,7 @@ function poster() { // شاشة البداية
   const dr = (fn, x, y, s, r = 0, sy = 1) => { cx.save(); cx.translate(x, y); cx.rotate(r); cx.scale(s, s * sy); fn(cx); cx.restore(); }, base = H * .985, up = t < cheer, mid = V.w > 900 ? V.w * .37 : V.w / 2, hx = mid - u * .62, tx = mid + u * .55; V.mid = mid; V.hx = hx;
   dr(c => Art.char(c, save.skin, { blink: t % 3.1 < .13, step: t % 5 < .5 ? 1 : 0 }), tx, base - Math.abs(Math.sin(t * 2.4)) * u * .07, u * .95, Math.sin(t * 1.7) * .035, 1 + Math.sin(t * 4.8) * .012);
   const j = up ? Math.abs(Math.sin(t * 9)) * u * .24 : 0; dr(c => Art.boy(c, up ? 2 : t % 3.4 < 1.7 && Math.floor(t * 5) % 2 ? 1 : 0), hx, base - j, u * .86); dr(c => Art.name(c, 'هشام'), hx, base - j - u * .98, u * .62);
-  if (!msay || t > msay.e + 1.6) msay = { t: HL[Math.floor(Math.random() * HL.length)], e: t + 3.2 }; if (t < msay.e) bubble(msay.t, hx, base - j - u * 1.24, 1.05);
+  if (!msay || t > msay.e + 1.6) msay = { t: HL[Math.floor(Math.random() * HL.length)], e: t + 3.2 }; if (t < msay.e && (H > 235 || V.w > 900)) bubble(msay.t, hx, base - j - u * 1.24, 1.05);
 }
 
 /* ---------- الواجهة ---------- */
