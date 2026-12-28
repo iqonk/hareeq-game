@@ -11,7 +11,8 @@
 
 الخطوط: Rakkas و Baloo Bhaijaan 2 (رخصة SIL OFL).
 
-`live.js` الأصوات والكلام ولوحة الصدارة (Firebase Realtime Database).
+`live.js` المؤثرات الصوتية والكلام المكتوب ولوحة الصدارة (Firebase Realtime Database).
 
 © 2026 يقظ استوديو. جميع الحقوق محفوظة.
-الأصوات الناطقة مولّدة بنموذج OpenVoiceOS (CC BY-NC-SA 4.0).
+
+المؤثرات تسجيلات طبيعية برخصة CC0 من Freesound (عن طريق مجموعة ESC-50)، شكرًا: cognito perceptu, toiletrolltube, guitarguy1985, ReadeOnly, felix.blume, swiftoid, RutgerMuller, Adam_N, Elfman-Rox, lucaslara, jareilly, kijjaz, chrscrwfrd18, daveincamas, urupin, dwareing, philippe b, E-Audio, BranRainey, thammo.

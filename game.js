@@ -21,23 +21,10 @@ const store = () => { try { localStorage.setItem('hareeq1', JSON.stringify(save)
 /* ---------- الأصوات: مؤثرات بس، بدون موسيقى ---------- */
 let ac;
 function audio() { if (!ac) try { ac = new (window.AudioContext || webkitAudioContext)(); } catch {} if (ac?.state === 'suspended') ac.resume(); if (ac) Live.init(ac, () => !save.mute); }
-function tone(f0, f1, d, type = 'sine', v = .16, at = 0) {
-  if (!ac || save.mute) return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
-  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
-  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d);
-}
-function noise(d, f0, f1, v = .3, q = 1) {
-  if (!ac || save.mute) return; const t = ac.currentTime, b = ac.createBuffer(1, ac.sampleRate * d, ac.sampleRate), a = b.getChannelData(0);
-  for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1;
-  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'bandpass'; f.Q.value = q;
-  f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
-  s.connect(f).connect(g).connect(ac.destination); s.start(t);
-}
 const sfx = {
-  hop: () => tone(300 + Math.random() * 40, 520, .08, 'triangle', .14), bump: () => tone(140, 90, .07, 'square', .05),
-  zahr: () => { tone(900, 1300, .07, 'sine', .13); tone(1350, 1700, .1, 'sine', .1, .06); }, honey: () => { tone(300, 620, .2, 'sine', .18); noise(.15, 900, 500, .1); },
-  squash: () => { noise(.28, 1100, 160, .55, .8); tone(220, 50, .25, 'sawtooth', .13); }, splash: () => { noise(.5, 700, 2200, .4, .6); tone(420, 90, .3, 'sine', .16); },
-  rock: () => noise(.8, 120, 90, .8, .7), warn: () => tone(660, 640, .09, 'square', .05), zone: () => { tone(190, 120, .16, 'triangle', .3); tone(240, 150, .18, 'triangle', .25, .13); }, tap: () => tone(500, 380, .05, 'triangle', .12),
+  hop: () => Live.play(['step1', 'step2', 'step3'], .16), bump: () => Live.play(['knock'], .12, .6), tap: () => Live.play(['step2'], .16),
+  zahr: () => Live.play(['drop1', 'drop2'], .35, .1), honey: () => Live.play(['drop2'], .4), zone: () => Live.play(['knock'], .3, 1),
+  squash: () => Live.play(['thud'], .55), splash: () => Live.play(['splash'], .45), rock: () => Live.play(['rock'], .3, 7), warn: () => {},
 };
 const buzz = p => { try { navigator.vibrate?.(p); } catch {} };
 
@@ -127,9 +114,9 @@ function move(dx, dy) {
     tx = a;
   }
   Object.assign(p, { fr: p.row, fx: p.x, tr, tx, t: 0, log: null, drift: from.type === 'water' && tr === p.row ? from.v : 0 });
-  if (!S.started) { talk('start', 1); Live.say('yalla', 1); } S.started = true; S.idle = S.time; $('hint').classList.remove('on'); sfx.hop();
+  if (!S.started) { talk('start', 1); } S.started = true; S.idle = S.time; $('hint').classList.remove('on'); sfx.hop();
 }
-function greet(L) { if (L.met) return; L.met = 1; L.cheer = S.time + 3; S.got += 3; save.zahr += 3; sfx.zahr(); Live.say('hisham', 1); puff(L.boy, L.r, '#fffdf4', 12); S.hsay = { r: L.r, t: 'كفو يا ترنج! خذ 3 زهرات', e: S.time + 2.6 }; hud(); }
+function greet(L) { if (L.met) return; L.met = 1; L.cheer = S.time + 3; S.got += 3; save.zahr += 3; sfx.zahr(); puff(L.boy, L.r, '#fffdf4', 12); S.hsay = { r: L.r, t: 'كفو يا ترنج! خذ 3 زهرات', e: S.time + 2.6 }; hud(); }
 function talk(k, force) { const a = Live.LINES[k]; if (!a || (S.hsay && S.time < S.hsay.e) || (!force && S.time < (S.quiet || 0))) return; S.say = { t: a[Math.floor(Math.random() * a.length)], e: S.time + 1.9 }; S.quiet = S.time + 3.2; }
 function count(k, n = 1) { S.st[k] = (S.st[k] || 0) + n; const q = Live.TASKS[save.task]; if (!q || q[0] !== k) return; save.prog = k === 'score' ? Math.max(save.prog, S.score) : save.prog + n; if (save.prog >= q[1]) { save.task++; save.prog = 0; save.zahr += q[3]; sfx.zone(); toast('كمّلت المهمة!', `${q[2]}، ولك ${q[3]} زهرة`); if (Live.TASKS[save.task]?.[0] === 'score' && S.score) count('score', 0); } store(); }
 const KIND = k => ['sedan', 'suv', 'pickup', 'tanker', 'bike'].includes(k) ? 'car' : k;
@@ -138,7 +125,7 @@ function die(why) {
   if (S.dead) return; if (S.safe > 0 && why !== 'water' && why !== 'slow') return;
   if (S.shield && why !== 'slow' && why !== 'water') { S.shield = false; S.safe = 1.6; S.shake = .25; puff(S.p.x, S.p.row, '#f0a020', 14); sfx.honey(); buzz(40); hud(); return; }
   S.dead = why; S.deadT = 0; S.shake = .45; buzz([60, 40, 90]);
-  if (why === 'water') { sfx.splash(); setTimeout(() => Live.say('water', 1), 250); puff(S.p.x, S.p.row, '#d5f2f5', 18); } else { sfx.squash(); if (why === 'flood') { Live.flood(); sfx.splash(); } if (['sedan', 'suv', 'pickup', 'tanker', 'bike'].includes(why)) Live.horn((S.p.x) / 6, why === 'tanker'); setTimeout(() => Live.say(['flood'].includes(why) ? 'water' : ['snake', 'scorp', 'ibex', 'goat', 'boulder'].includes(why) ? 'ah' : 'aseer', 1), 300); puff(S.p.x, S.p.row, SKINS.find(s => s.id === save.skin).col, 22); }
+  if (why === 'water') { sfx.splash(); puff(S.p.x, S.p.row, '#d5f2f5', 18); } else { sfx.squash(); if (why === 'flood') { Live.flood(); sfx.splash(); } if (['sedan', 'suv', 'pickup', 'tanker', 'bike'].includes(why)) Live.horn((S.p.x) / 6, why === 'tanker'); puff(S.p.x, S.p.row, SKINS.find(s => s.id === save.skin).col, 22); }
 }
 function puff(x, r, col, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, v = 1 + Math.random() * 3; S.fx.push({ x, y: r + .3, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .6 + 2, t: 0, d: .4 + Math.random() * .4, col, s: .05 + Math.random() * .08 }); } }
 function tick(dt) {
@@ -153,7 +140,7 @@ function tick(dt) {
     if (p.t >= 1) landed();
   } else if (p.log) { p.x = itemX(S.lanes.get(p.row), p.log) + p.off; if (Math.abs(p.x) > HALF + .7) return die('water'); }
   if (S.dead) return;
-  if (S.started && S.time - S.idle > 3.4) { S.idle = S.time + 4; talk('idle'); Live.say('hurry'); }
+  if (S.started && S.time - S.idle > 3.4) { S.idle = S.time + 4; talk('idle'); }
   const L = S.lanes.get(p.row);
   if (L?.type === 'road') { for (const i of L.items) { const d = Math.abs(itemX(L, i) - p.x) - i.w / 2; if (d < .2) return die(i.k); if (d < .75) p.risk = i.k; } }
   else if (L?.type === 'flood') { if (wet(L, p.x)) return die('flood'); const f = flood(L); if (f && Math.abs(f[0] - p.x) < 5) p.risk = 'flood'; }
@@ -171,15 +158,14 @@ function tick(dt) {
 function landed() {
   const p = S.p, L = S.lanes.get(p.tr), was = S.lanes.get(p.fr); if (p.risk && p.tr !== p.fr) dodge(p.risk); p.risk = null; p.row = p.tr; p.x = p.tx; p.land = 0;
   if (L.type === 'water') { const i = L.items.find(i => Math.abs(itemX(L, i) - p.x) < i.w / 2 + .22); if (!i) return die('water'); p.log = i; if (was?.type !== 'water') talk('log'); count('log'); const m = i.w / 2 - .25; p.off = Math.max(-m, Math.min(m, p.x - itemX(L, i))); i.dip = S.time; }
-  if (L.type === 'rest' && L.z < 2 && S.time > (S.shop || 0)) { const m = L.items.find(i => ['man', 'stall', 'crates'].includes(i.k) && Math.abs(i.x - p.x) < 4); if (m) { S.shop = S.time + 9; Live.say('shop', 0, (m.x - p.x) / 5, .7); } }
   if (L.pick && Math.abs(L.pick.x - p.x) < .6) {
-    const k = L.pick.k; L.pick = null; if (k === 'card') { const left = Live.CARDS.map((_, i) => i).filter(i => !save.cards.includes(i)); sfx.honey(); if (left.length) { const i = left[Math.floor(Math.random() * left.length)]; save.cards.push(i); S.newCard = i; Live.say('card', 1); toast('بطاقة: ' + Live.CARDS[i][0], 'تقراها في بطاقات الحريق'); count('card'); } else { S.got += 5; save.zahr += 5; toast('عندك كل البطاقات!', 'ولك 5 زهرات'); } store(); } else if (k === 'zahr') { S.got++; save.zahr++; sfx.zahr(); count('zahr'); if (S.got % 6 === 0) talk('zahr'); puff(p.x, p.row, '#fffdf4', 7); } else { S.shield = true; sfx.honey(); Live.say('asal', 1); count('honey'); toast('عسل الحريق!', 'يحميك من صدمة وحدة'); } hud();
+    const k = L.pick.k; L.pick = null; if (k === 'card') { const left = Live.CARDS.map((_, i) => i).filter(i => !save.cards.includes(i)); sfx.honey(); if (left.length) { const i = left[Math.floor(Math.random() * left.length)]; save.cards.push(i); S.newCard = i; toast('بطاقة: ' + Live.CARDS[i][0], 'تقراها في بطاقات الحريق'); count('card'); } else { S.got += 5; save.zahr += 5; toast('عندك كل البطاقات!', 'ولك 5 زهرات'); } store(); } else if (k === 'zahr') { S.got++; save.zahr++; sfx.zahr(); count('zahr'); if (S.got % 6 === 0) talk('zahr'); puff(p.x, p.row, '#fffdf4', 7); } else { S.shield = true; sfx.honey(); count('honey'); toast('عسل الحريق!', 'يحميك من صدمة وحدة'); } hud();
   }
   if (p.row > S.score) {
-    S.score = p.row; hud(); count('score', 0); if (was && ['road', 'boulder', 'flood'].includes(was.type)) count('road'); if (was?.type === 'flood') count('flood'); const z = zoneOf(S.score), n = Math.floor(S.score / CYCLE) * 5 + z; if (z === 0 && S.score === 3) { Live.say('z0'); }
-    if (n > S.zone && S.score % CYCLE === ZONES[z].at + 3) { S.zone = n; sfx.zone(); Live.say('z' + z, 1); setTimeout(() => talk('z' + z, 1), 1500); if (z === 4 && !save.own.includes('hisham')) { save.own.push('hisham'); store(); setTimeout(() => toast('انفتح لك أبو شماغ!', 'تلقاه في البداية'), 2300); } toast(ZONES[z].name, ZONES[z].sub); }
+    S.score = p.row; hud(); count('score', 0); if (was && ['road', 'boulder', 'flood'].includes(was.type)) count('road'); if (was?.type === 'flood') count('flood'); const z = zoneOf(S.score), n = Math.floor(S.score / CYCLE) * 5 + z;
+    if (n > S.zone && S.score % CYCLE === ZONES[z].at + 3) { S.zone = n; if (n < 6) Live.hit(['', 'وصلوا_المهرجان', 'وصلوا_نعام', 'وصلوا_الشعاب', 'وصلوا_درب_عجلان', 'كملوا_لفة'][n]); sfx.zone(); setTimeout(() => talk('z' + z, 1), 1500); if (z === 4 && !save.own.includes('hisham')) { save.own.push('hisham'); store(); setTimeout(() => toast('انفتح لك أبو شماغ!', 'تلقاه في البداية'), 2300); } toast(ZONES[z].name, ZONES[z].sub); }
     if (chal && S.score === chal.b + 1) { sfx.zone(); toast('عدّيت ' + chal.n + '!', 'كمّل لا توقف'); }
-    else if (save.best > 5 && S.score === save.best + 1) { sfx.zahr(); Live.say('record', 1); toast('رقم جديد!', 'هذا أبعد مكان وصلته'); }
+    else if (save.best > 5 && S.score === save.best + 1) { sfx.zahr(); toast('رقم جديد!', 'هذا أبعد مكان وصلته'); }
   }
 }
 
@@ -256,7 +242,7 @@ function draw() {
   for (const f of S.fx) { cx.globalAlpha = 1 - f.t / f.d; cx.fillStyle = f.col; cx.beginPath(); cx.arc(X(f.x), Y(f.y), f.s * V.c, 0, 7); cx.fill(); } cx.globalAlpha = 1;
   const side = V.w / 2 - (HALF + .55) * V.c; if (side > 4) { cx.fillStyle = 'rgba(24,42,30,.34)'; cx.fillRect(0, 0, side, V.h); cx.fillRect(V.w - side, 0, side, V.h); }
   light(); if (S.say && S.time < S.say.e && !S.dead) { const p = S.p, r = p.t < 1 ? p.fr + (p.tr - p.fr) * p.t : p.row; bubble(S.say.t, X(p.x), Y(r) - V.c * 1.22); } if (S.hsay && S.time < S.hsay.e) bubble(S.hsay.t, X(S.lanes.get(S.hsay.r)?.boy ?? 2), Y(S.hsay.r) - V.c * 1.7);
-  Live.ambient(zoneOf(Math.max(0, S.score)));
+  if (mode === 'play' && !paused && !S.dead) Live.ambient(zoneOf(Math.max(0, S.score)));
 }
 
 function light() {
@@ -288,7 +274,7 @@ const q = new URLSearchParams(location.search); let chal = null;
 if (+q.get('b') > 0 && +q.get('s')) chal = { b: Math.min(9999, Math.floor(+q.get('b'))), s: Math.floor(+q.get('s')) >>> 0, n: (q.get('n') || 'خويك').replace(/[<>]/g, '').slice(0, 14) };
 let daily = false;
 function menu() {
-  mode = 'menu'; daily = false; newRun(1); show('menu'); $('best').textContent = save.best; $('tot').textContent = save.zahr; $('cn').textContent = `${save.cards.length} من ${Live.CARDS.length}`;
+  mode = 'menu'; daily = false; Live.hush(); newRun(1); show('menu'); $('best').textContent = save.best; $('tot').textContent = save.zahr; $('cn').textContent = `${save.cards.length} من ${Live.CARDS.length}`;
   const z = zoneOf(save.best), all = save.best >= CYCLE; document.querySelectorAll('#road li').forEach((e, i) => e.classList.toggle('on', all || (save.best > 0 && i <= z)));
   const q = Live.TASKS[save.task]; $('task').textContent = q ? `مهمتك: ${q[2]}` : 'خلّصت كل المهام، كفو!'; $('taskP').textContent = q ? `${Math.min(save.prog, q[1])} / ${q[1]}` : '';
   $('chal').hidden = !chal; if (chal) $('chal').textContent = `${chal.n} يتحداك! وصل ${chal.b}، تقدر تعدّيه؟`;
@@ -301,7 +287,8 @@ function menu() {
 function start(e, day) {
   audio(); const er = Live.nameError($('nick').value); $('nerr').textContent = er; $('nick').classList.toggle('bad', !!er); if (er) { sfx.bump(); if (mode !== 'menu') menu(); $('nick').focus(); return; }
   save.name = Live.cleanName($('nick').value); $('nick').value = save.name; if (day !== undefined) daily = day; sfx.tap(); store(); mode = 'play'; paused = false; newRun(daily ? 77000 + Live.day() : chal ? chal.s : Math.random() * 1e9 >>> 0); V.anchorNow = undefined; hud(); show(''); $('hint').classList.add('on'); document.activeElement?.blur();
-  S.hsay = { r: 1, t: `يلا يا ${save.name}!`, e: 3 }; S.lanes.get(1).cheer = 1.6; if (save.name === 'هشام') setTimeout(() => Live.say('hisham', 1), 200);
+  Live.hit('جولات', ...(Live.once('play') ? ['لاعبين'] : []), ...(daily ? ['تحدي_اليوم'] : []));
+  S.hsay = { r: 1, t: `يلا يا ${save.name}!`, e: 3 }; S.lanes.get(1).cheer = 1.6;
 }
 const WHY = { water: ['طحت بالساقي!', 'الترنج ما يعرف يسبح'], slow: ['نمت بالدرب؟', 'لا توقف واجد، الدرب يمشي'], cart: ['صرت عصير!', 'عربية الحمار ما وقفت لك'], goat: ['أكلتك العنز!', 'ما خلّت إلا الورق'], camel: ['دعسك البعير!', 'هو حتى ما انتبه'], tractor: ['حراثة كاملة!', 'صرت سماد للمزرعة'], ibex: ['نطحك الوعل!', 'هذي ديرته مو ديرتك'], snake: ['قرصك الداب!', 'انتبه وين تحط رجلك'], scorp: ['لدغك العقرب!', 'صغير بس يوجع'], flood: ['شالك السيل!', 'إذا ومضت اللوحة، وقف لين يمر'], bike: ['صدمك الدباب!', 'مستعجل الأخ'], tanker: ['دعسك الوايت!', 'صرت عصير بالموية'], boulder: ['صخرة من فوق!', 'لا شفت اللوحة تومض، وقف'], car: ['صرت عصير!', 'ترنج فرش على الإسفلت'] };
 function gameOver() {
@@ -317,7 +304,7 @@ function cardPic() { // بطاقة المشاركة
   T('ترنج الحريق', W / 2, 150, '190px Rakkas, serif', '#f8d12c', 30); T(`${save.name || 'بطل'} وصل ${S.score}`, W / 2, 1035, `800 104px ${B}`, '#fff4dc'); T(`لين ${ZONES[zoneOf(S.score)].name}. تقدر تعدّيه؟`, W / 2, 1145, `700 56px ${B}`, '#f8d12c'); T('يقظ استوديو ©', W / 2, 1290, `700 38px ${B}`, '#b9d2bf'); c.direction = 'ltr'; c.font = `700 44px ${B}`; c.fillStyle = '#fff'; c.fillText(location.host + location.pathname.replace(/\/(index.html)?$/, ''), W / 2, 1230); return k;
 }
 async function share() {
-  sfx.tap(); const n = save.name || 'خويك', url = `${location.origin}${location.pathname}?s=${S.seed}&b=${Math.max(1, S.score)}&n=${encodeURIComponent(n)}`, text = `وصلت ${S.score} في لعبة ترنج الحريق، تقدر تعدّيني؟`; let files;
+  sfx.tap(); Live.hit('ضغطوا_مشاركة'); const n = save.name || 'خويك', url = `${location.origin}${location.pathname}?s=${S.seed}&b=${Math.max(1, S.score)}&n=${encodeURIComponent(n)}`, text = `وصلت ${S.score} في لعبة ترنج الحريق، تقدر تعدّيني؟`; let files;
   try { const b = await new Promise(r => cardPic().toBlob(r, 'image/jpeg', .88)), f = new File([b], 'trunj.jpg', { type: 'image/jpeg' }); if (navigator.canShare?.({ files: [f] })) files = [f]; } catch {}
   try { if (navigator.share) return await navigator.share(files ? { files, text: text + '\n' + url } : { title: 'ترنج الحريق', text, url }); } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text + '\n' + url); toast('انتسخ الرابط', 'أرسله لخويك بالواتساب'); } catch { $('link').hidden = false; $('link').value = url; $('link').select(); }
@@ -329,7 +316,7 @@ async function board(t = tab) {
   $('rows').replaceChildren(msg('لحظة...')); try { const L = await Live.top(t); if (my === req) $('rows').replaceChildren(...(L.length ? L.map((b, i) => row(b.n, b.s, i, b.me, b.k)) : [msg('ما فيه أحد للحين. خلّ اسمك أول واحد!')])); } catch { if (my === req) $('rows').replaceChildren(msg('ما قدرنا نجيب اللوحة. تأكد من النت وجرّب مرة ثانية.')); }
 }
 function cards() { sfx.tap(); show('cardsS'); $('cards').replaceChildren(...Live.CARDS.map(([a, b], i) => { const has = save.cards.includes(i), l = document.createElement('li'), h = document.createElement('b'), p = document.createElement('p'); h.textContent = has ? a : 'بطاقة مقفلة'; p.textContent = has ? b : 'لقّها وأنت تلعب'; l.className = has ? 'has' : ''; l.append(h, p); return l; })); }
-function setPause(v) { if (mode !== 'play' || S.dead) return; paused = v; $('pauseS').hidden = !v; }
+function setPause(v) { if (mode !== 'play' || S.dead) return; paused = v; $('pauseS').hidden = !v; if (v) Live.hush(); }
 const muteUI = () => { for (const b of document.querySelectorAll('.mute')) { b.setAttribute('aria-pressed', save.mute); b.setAttribute('aria-label', save.mute ? 'شغّل الصوت' : 'اقفل الصوت'); } };
 document.querySelectorAll('.mute').forEach(b => b.onclick = () => { save.mute = !save.mute; store(); muteUI(); audio(); Live.mute(save.mute); sfx.tap(); }); muteUI();
 $('nick').value = save.name; $('go').onclick = e => start(e, false); $('again').onclick = e => start(e); $('daily').onclick = e => start(e, true); $('openC').onclick = () => { audio(); cards(); }; $('backC').onclick = () => { sfx.tap(); menu(); }; $('overB').onclick = () => board(daily ? 'd' : 'w'); document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { sfx.tap(); board(b.dataset.t); }); $('nick').oninput = () => { $('nerr').textContent = ''; $('nick').classList.remove('bad'); }; $('home').onclick = () => { sfx.tap(); menu(); }; $('share').onclick = share; $('openB').onclick = () => { audio(); sfx.tap(); board(); }; $('backB').onclick = () => { sfx.tap(); menu(); }; $('pause').onclick = () => setPause(true); $('resume').onclick = () => setPause(false); $('quit').onclick = () => { paused = false; $('pauseS').hidden = true; menu(); };
@@ -337,14 +324,16 @@ $('nick').onkeydown = e => { if (e.key === 'Enter') start(e, false); };
 const KEYS = { ArrowUp: [0, 1], KeyW: [0, 1], Space: [0, 1], ArrowDown: [0, -1], KeyS: [0, -1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.code === 'Escape' || e.code === 'KeyP') return setPause(!paused); const k = KEYS[e.code]; if (mode === 'play' && k) { e.preventDefault(); if (!e.repeat) move(...k); } else if (mode === 'over' && (e.code === 'Space' || e.code === 'Enter') && e.target.tagName !== 'BUTTON') { e.preventDefault(); start(e); } });
 let tp = null;
-cv.addEventListener('pointerdown', e => { audio(); if (mode === 'menu') { if (e.clientY < V.ph) { cheer = performance.now() / 1000 + 1.6; Live.say(e.clientX < V.mid ? 'hisham' : 'yalla', 1); sfx.hop(); } return; } tp = { x: e.clientX, y: e.clientY, id: e.pointerId, used: false }; });
+cv.addEventListener('pointerdown', e => { audio(); if (mode === 'menu') { if (e.clientY < V.ph) { cheer = performance.now() / 1000 + 1.6; sfx.hop(); } return; } tp = { x: e.clientX, y: e.clientY, id: e.pointerId, used: false }; });
 addEventListener('pointermove', e => { if (!tp || tp.used || e.pointerId !== tp.id) return; const dx = e.clientX - tp.x, dy = e.clientY - tp.y; if (Math.hypot(dx, dy) < 22) return; tp.used = true; Math.abs(dx) > Math.abs(dy) ? move(Math.sign(dx), 0) : move(0, dy < 0 ? 1 : -1); });
 addEventListener('pointerup', e => { if (tp && !tp.used && e.pointerId === tp.id) move(0, 1); tp = null; }); addEventListener('pointercancel', () => tp = null);
 addEventListener('contextmenu', e => { if (e.target === cv) e.preventDefault(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) setPause(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { setPause(true); Live.hush(); } });
 addEventListener('resize', resize);
 let last = 0; function loop(t) { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (!paused && !window.HOLD) tick(dt); draw(); requestAnimationFrame(loop); }
 resize(); menu(); requestAnimationFrame(loop);
+{ const u = Live.once('visit'), k = ['زيارات']; if (u) k.push('زوار', matchMedia('(pointer:coarse)').matches ? 'من_جوال' : 'من_كمبيوتر'); if (u === 2) k.push('زوار_جدد'); if (chal) k.push('دخلوا_من_تحدي'); Live.hit(...k); }
+document.querySelectorAll('.copy a').forEach(a => a.addEventListener('click', () => Live.hit('ضغطوا_لينكدان')));
 document.fonts?.load('800 20px "Baloo Bhaijaan 2"', 'ترنج').then(() => sprites.clear());
 document.fonts?.ready.then(() => { sprites.clear(); V.bg = null; });
 window.hareeq = { tick, move, draw, itemX, bouldX, bouldT, BW, newRun, get S() { return S; }, get mode() { return mode; }, V, zoneOf }; // للتجربة
