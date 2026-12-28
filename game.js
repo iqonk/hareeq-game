@@ -242,7 +242,7 @@ function draw() {
   for (const f of S.fx) { cx.globalAlpha = 1 - f.t / f.d; cx.fillStyle = f.col; cx.beginPath(); cx.arc(X(f.x), Y(f.y), f.s * V.c, 0, 7); cx.fill(); } cx.globalAlpha = 1;
   const side = V.w / 2 - (HALF + .55) * V.c; if (side > 4) { cx.fillStyle = 'rgba(24,42,30,.34)'; cx.fillRect(0, 0, side, V.h); cx.fillRect(V.w - side, 0, side, V.h); }
   light(); if (S.say && S.time < S.say.e && !S.dead) { const p = S.p, r = p.t < 1 ? p.fr + (p.tr - p.fr) * p.t : p.row; bubble(S.say.t, X(p.x), Y(r) - V.c * 1.22); } if (S.hsay && S.time < S.hsay.e) bubble(S.hsay.t, X(S.lanes.get(S.hsay.r)?.boy ?? 2), Y(S.hsay.r) - V.c * 1.7);
-  if (mode === 'play' && !paused && !S.dead) Live.ambient(zoneOf(Math.max(0, S.score)));
+  if (mode === 'play' && !paused && !S.dead) { let w = 0; for (let r = S.p.row - 2; r < S.p.row + 5; r++) if (S.lanes.get(r)?.type === 'water') w = 1; Live.ambient(zoneOf(Math.max(0, S.score)), w, S.night > .5); }
 }
 
 function light() {

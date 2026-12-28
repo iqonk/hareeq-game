@@ -15,4 +15,4 @@
 
 © 2026 يقظ استوديو. جميع الحقوق محفوظة.
 
-المؤثرات تسجيلات طبيعية برخصة CC0 من Freesound (عن طريق مجموعة ESC-50)، شكرًا: cognito perceptu, toiletrolltube, guitarguy1985, ReadeOnly, felix.blume, swiftoid, RutgerMuller, Adam_N, Elfman-Rox, lucaslara, jareilly, kijjaz, chrscrwfrd18, daveincamas, urupin, dwareing, philippe b, E-Audio, BranRainey, thammo.
+المؤثرات تسجيلات طبيعية برخصة CC0 من Freesound (عن طريق مجموعة ESC-50)، شكرًا: cognito perceptu, toiletrolltube, guitarguy1985, ReadeOnly, felix.blume, swiftoid, RutgerMuller, Adam_N, Elfman-Rox, lucaslara, jareilly, kijjaz, chrscrwfrd18, daveincamas, urupin, dwareing, philippe b, E-Audio, BranRainey, thammo, palem, liliangorini, keweldog, klangfabrik, Carlvus, lmbubec, ibirdfilm, jpkweli, kslagerman, rayjensen.
