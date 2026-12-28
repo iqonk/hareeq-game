@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>أرقام ترنج الحريق</title>
+<meta name="theme-color" content="#103026">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:B;font-weight:500;src:url(baloo-bhaijaan-2-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+FB50-FEFF}@font-face{font-family:B;font-weight:500;src:url(baloo-bhaijaan-2-latin-500-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:B;font-weight:800;src:url(baloo-bhaijaan-2-arabic-800-normal.woff2);unicode-range:U+0600-06FF,U+FB50-FEFF}@font-face{font-family:B;font-weight:800;src:url(baloo-bhaijaan-2-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+:root{--bg:#103026;--card:#173d30;--line:#2c5846;--ink:#fff4dc;--soft:#b9d2bf;--mark:#e0b400;--org:#f2641f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 B,Tahoma,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+main,header{max-width:1080px;margin:0 auto}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}h1{font-size:28px;font-weight:800;line-height:1.1;margin:0;flex:1 1 200px}h2{font-size:19px;font-weight:800;margin:0 0 2px}
+button{font:inherit;font-weight:800;color:var(--ink);background:var(--card);border:0;border-radius:12px;min-height:44px;padding:6px 16px;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button[aria-pressed=true],.go{background:#f8d12c;color:#2a1a12}
+.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs button{flex:1;max-width:150px;padding:6px 8px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:var(--card);border-radius:18px;padding:14px 16px}.wide{grid-column:1/-1}
+.k b{display:block;font-size:38px;font-weight:800;line-height:1.1}.k span{color:var(--soft)}.k small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
+.note{color:var(--soft);font-size:14px;margin:0 0 10px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line)}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:default}.bars i{display:block;width:100%;max-width:24px;background:var(--mark);border-radius:4px 4px 0 0}.bars em{font-style:normal;font-size:13px;font-weight:800;line-height:1.3}.bars div:hover i,.bars div:focus i{background:#ffdf5c}.ax{display:flex;gap:2px;color:var(--soft);font-size:12.5px;padding-top:4px}.ax span{flex:1;text-align:center;white-space:nowrap}
+.rows{display:grid;gap:9px}.row{display:grid;grid-template-columns:128px 1fr 86px;gap:10px;align-items:center}.row u{display:block;height:16px;text-decoration:none}.row u i{display:block;height:100%;min-width:2px;background:var(--mark);border-radius:4px 0 0 4px}.row b{font-weight:800;text-align:left;white-space:nowrap}.row small{color:var(--soft);font-weight:500}
+ol{list-style:none;margin:0;padding:0}li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}li span{flex:1;overflow-wrap:anywhere}li b{min-width:44px}li button{min-height:44px;background:none;color:#ffb38f;padding:4px 8px}li button.sure{background:var(--org);color:#fff}
+#gate{max-width:420px;margin:18vh auto 0;text-align:center;display:grid;gap:14px;justify-items:center}#gate img{width:120px;border-radius:28px}#gate p{margin:0;color:var(--soft)}
+#tip{position:fixed;background:#fff4dc;color:#2a1a12;border-radius:10px;padding:5px 12px;font-size:15px;pointer-events:none;white-space:nowrap;z-index:9}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.half{grid-column:span 2}}@media(max-width:759px){h1{flex-basis:100%}#upd{flex:1}.half{grid-column:1/-1}.row{grid-template-columns:104px 1fr 78px}}
+</style>
+</head>
+<body>
+<section id="gate"><img src="icon.png" alt=""><h1>أرقام ترنج الحريق</h1><p id="msg">لحظة...</p><button class="go" id="in" hidden>ادخل بحساب قوقل</button><button id="out0" hidden>ادخل بحساب ثاني</button></section>
+<header hidden id="head"><h1>أرقام ترنج الحريق</h1><span id="upd" class="note" style="margin:0"></span><button id="ref">حدّث</button><button id="out">خروج</button></header>
+<main hidden id="app">
+  <div class="tabs" id="tabs"><button data-r="1">اليوم</button><button data-r="7">7 أيام</button><button data-r="30">30 يوم</button><button data-r="0">الكل</button></div>
+  <div class="grid">
+    <div class="card k"><span>الزوار</span><b id="v1"></b><small id="n1"></small></div>
+    <div class="card k"><span>اللاعبين</span><b id="v2"></b><small id="n2"></small></div>
+    <div class="card k"><span>الجولات</span><b id="v3"></b><small id="n3"></small></div>
+    <div class="card k"><span>من جوال</span><b id="v4"></b><small id="n4"></small></div>
+    <div class="card half" id="c1"><h2 id="t1"></h2><p class="note" id="s1"></p><div class="bars" id="b1"></div><div class="ax" id="a1"></div></div>
+    <div class="card half" id="c2"><h2>الجولات كل يوم</h2><p class="note">آخر 14 يوم</p><div class="bars" id="b2"></div><div class="ax" id="a2"></div></div>
+    <div class="card half"><h2>لين وين يوصلون؟</h2><p class="note">من كل الجولات، كم جولة وصلت كل منطقة</p><div class="rows" id="fun"></div></div>
+    <div class="card half"><h2>وش ضغطوا؟</h2><p class="note">عدد المرات</p><div class="rows" id="act"></div></div>
+    <div class="card wide"><h2>لوحة الصدارة</h2><p class="note">احذف أي لقب ما يعجبك. الحذف نهائي ويشيله من كل اللوحات، و«احظر» يمنع جهازه من الرجوع للوحة.</p><ol id="brd"></ol></div>
+  </div>
+</main>
+<div id="tip" hidden></div>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+const DB = 'https://hareeq-game-default-rtdb.firebaseio.com', $ = i => document.getElementById(i);
+const auth = getAuth(initializeApp({ apiKey: 'AIzaSyCYL7uSeI2XtpS_Ku7fxTvhtrnjsf2WmmA', authDomain: 'hareeq-game.firebaseapp.com', projectId: 'hareeq-game' }));
+let user, st = {}, range = 1, timer;
+const day = n => new Date(Date.now() + 108e5 - n * 864e5).toISOString().slice(0, 10), epoch = Math.floor((Date.now() + 108e5) / 864e5), F = n => (n || 0).toLocaleString('en');
+const api = async (p, o) => { const r = await fetch(`${DB}/${p}.json?auth=${await user.getIdToken()}`, o); if (!r.ok) throw Object.assign(Error(r.status), { code: r.status }); return r.json(); };
+const gate = (m, a, b) => { $('gate').hidden = false; $('head').hidden = $('app').hidden = true; $('msg').textContent = m; $('in').hidden = !a; $('out0').hidden = !b; };
+const login = () => signInWithPopup(auth, new GoogleAuthProvider().setCustomParameters({ prompt: 'select_account' })).catch(e => gate(e.code === 'auth/popup-blocked' ? 'المتصفح منع النافذة. اسمح بالنوافذ المنبثقة وجرّب مرة ثانية.' : 'ما كمل الدخول. جرّب مرة ثانية.', 1));
+$('in').onclick = login; $('out0').onclick = login; $('out').onclick = () => signOut(auth);
+onAuthStateChanged(auth, u => { user = u; clearInterval(timer); if (!u || u.isAnonymous) return gate('هذي الصفحة خاصة بصاحب اللعبة.', 1); gate('نجيب الأرقام...'); load(); timer = setInterval(() => document.hidden || load(), 45000); });
+async function load() {
+  try { st = await api('st') || {}; } catch (e) { return gate(e.code === 401 ? 'هذا الحساب ما له صلاحية.' : 'ما قدرنا نجيب الأرقام. تأكد من النت.', 0, 1); }
+  try { localStorage.setItem('hareeq_me', '1'); } catch {} // زيارات صاحب اللعبة من هذا المتصفح ما تنحسب
+  $('gate').hidden = true; $('head').hidden = $('app').hidden = false; $('upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit' }); draw(); board();
+}
+const sum = (k, r) => r === 0 ? st['المجموع']?.[k] || 0 : Array.from({ length: r }, (_, i) => st[day(i)]?.[k] || 0).reduce((a, b) => a + b, 0);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+function bars(b, a, D, every) {
+  const m = Math.max(1, ...D.map(d => d[1])), top = D.reduce((p, d, i) => d[1] >= D[p][1] ? i : p, 0);
+  $(b).replaceChildren(...D.map(([l, v, full], i) => { const d = el('div'); d.tabIndex = 0; d.setAttribute('aria-label', `${full}: ${v}`); if (v && (i === top || i === D.length - 1)) d.append(el('em', '', F(v))); const x = el('i'); x.style.height = v ? Math.max(3, v / m * 118) + 'px' : 0; d.append(x); const s = e => { $('tip').textContent = `${full}: ${F(v)}`; $('tip').hidden = false; const r = d.getBoundingClientRect(), w = $('tip').offsetWidth; $('tip').style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px'; $('tip').style.top = r.top - 38 + 'px'; }; d.onpointerenter = d.onfocus = s; d.onpointerleave = d.onblur = () => $('tip').hidden = true; return d; }));
+  $(a).replaceChildren(...D.map(([l], i) => el('span', '', i % every ? '' : l)));
+}
+function rows(id, D, m, pct) { $(id).replaceChildren(...D.map(([l, v]) => { const r = el('div', 'row'), u = el('u'), i = el('i'), b = el('b', '', F(v)); i.style.width = (m ? v / m * 100 : 0) + '%'; if (!v) i.style.minWidth = 0; u.append(i); if (pct && m) b.append(' ', el('small', '', Math.round(v / m * 100) + '%')); r.append(el('span', '', l), u, b); return r; })); }
+function draw() {
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === range));
+  const v = sum('زوار', range), p = sum('لاعبين', range), g = sum('جولات', range), m = sum('من_جوال', range), nw = sum('زوار_جدد', range);
+  $('v1').textContent = F(v); $('n1').textContent = `${F(sum('زيارات', range))} زيارة، ${F(nw)} أول مرة`; $('v2').textContent = F(p); $('n2').textContent = v ? `${Math.min(100, Math.round(p / v * 100))}% من الزوار لعبوا` : 'ما فيه زوار للحين'; $('v3').textContent = F(g); $('n3').textContent = p ? `${(g / p).toFixed(1)} جولة لكل لاعب` : ''; $('v4').textContent = v ? Math.round(m / v * 100) + '%' : '0%'; $('n4').textContent = `${F(m)} جوال، ${F(sum('من_كمبيوتر', range))} كمبيوتر`;
+  if (range === 1) { const h = new Date(Date.now() + 108e5).getUTCHours(), H = n => n % 12 || 12, T = n => `${H(n)} ${n < 12 ? 'ص' : 'م'}`; $('t1').textContent = 'الزيارات اليوم بالساعة'; $('s1').textContent = 'العد بالساعة بدأ يوم 28 ديسمبر، الساعة 2 ونص تقريبًا'; bars('b1', 'a1', Array.from({ length: h + 1 }, (_, i) => [T(i), st[day(0)]?.['س' + String(i).padStart(2, '0')] || 0, 'الساعة ' + T(i)]), h > 11 ? 4 : 2); }
+  else { $('t1').textContent = 'الزوار كل يوم'; $('s1').textContent = 'آخر 14 يوم'; bars('b1', 'a1', series('زوار'), 3); }
+  bars('b2', 'a2', series('جولات'), 3);
+  rows('fun', [['بدوا اللعب', g], ['المهرجان', sum('وصلوا_المهرجان', range)], ['مزارع نعام', sum('وصلوا_نعام', range)], ['الشعاب', sum('وصلوا_الشعاب', range)], ['درب عجلان', sum('وصلوا_درب_عجلان', range)], ['لفة كاملة', sum('كملوا_لفة', range)]], g, 1);
+  const A = [['تحدي اليوم', 'تحدي_اليوم'], ['زر المشاركة', 'ضغطوا_مشاركة'], ['دخلوا من تحدي', 'دخلوا_من_تحدي'], ['LinkedIn', 'ضغطوا_لينكدان']].map(([l, k]) => [l, sum(k, range)]); rows('act', A, Math.max(1, ...A.map(a => a[1])));
+}
+const series = k => Array.from({ length: 14 }, (_, i) => { const d = day(13 - i), [, m, n] = d.split('-').map(Number); return [`${n}/${m}`, st[d]?.[k] || 0, `${n}/${m}`]; });
+async function board() {
+  if (document.querySelector('.sure')) return; const B = await fetch(`${DB}/a/0.json?orderBy="s"&limitToLast=50`).then(r => r.json()).catch(() => null); if (!B) return; const L = Object.entries(B).sort((a, b) => b[1].s - a[1].s);
+  $('brd').replaceChildren(...(L.length ? L.map(([id, x], i) => { const li = el('li'); li.append(el('span', '', `${i + 1}. ${x.n}`), el('b', '', F(x.s)), act('احذف', id, 0, li), act('احظر', id, 1, li)); return li; }) : [el('li', '', 'ما فيه نتايج للحين')]));
+}
+function act(t, id, ban, li) { // ضغطتين: الثانية تأكيد
+  const b = el('button', '', t); let k; b.onclick = async () => { if (!b.classList.contains('sure')) { b.className = 'sure'; b.textContent = 'متأكد؟'; k = setTimeout(() => { b.className = ''; b.textContent = t; }, 3500); return; } clearTimeout(k); b.disabled = true; b.textContent = '...';
+    try { if (ban) await api('ban/' + id, { method: 'PUT', body: 'true' }); for (const p of ['a/0', 'w/' + Math.floor((epoch - 3) / 7), 'd/' + epoch]) await api(`${p}/${id}`, { method: 'DELETE' }); li.remove(); } catch { b.disabled = false; b.className = ''; b.textContent = 'ما ضبط، أعد'; } }; return b;
+}
+$('ref').onclick = load; document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { range = +b.dataset.r; draw(); });
+if (location.hash === '#demo' && location.hostname === 'localhost') { for (let i = 0; i < 14; i++) st[day(i)] = { 'زوار': 40 + i * 13 % 60, 'زيارات': 90, 'زوار_جدد': 30, 'لاعبين': 25 + i, 'جولات': 180 + i * 47 % 200, 'من_جوال': 36, 'من_كمبيوتر': 4, 'وصلوا_المهرجان': 60, 'وصلوا_نعام': 22, 'وصلوا_الشعاب': 9, 'وصلوا_درب_عجلان': 3, 'تحدي_اليوم': 14, 'ضغطوا_مشاركة': 6, 'ضغطوا_لينكدان': 2, 'س01': 4, 'س10': 9, 'س13': 22 }; st['المجموع'] = st[day(0)]; setTimeout(() => { clearInterval(timer); $('gate').hidden = true; $('head').hidden = $('app').hidden = false; draw(); }, 900); }
+</script>
+<noscript>فعّل الجافاسكربت عشان تشوف الأرقام.</noscript>
+</body>
+</html>

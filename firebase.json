@@ -1,1 +1,1 @@
-{"hosting":{"site":"trunj","public":".","ignore":["firebase.json","README.md","**/.*",".git/**","v-*.mp3","**/node_modules/**"],"headers":[{"source":"**/*.@(html|js)","headers":[{"key":"Cache-Control","value":"max-age=300"}]}]}}
+{"hosting":{"site":"trunj","cleanUrls":true,"public":".","ignore":["firebase.json","README.md","**/.*",".git/**","v-*.mp3","**/node_modules/**"],"headers":[{"source":"**/*.@(html|js)","headers":[{"key":"Cache-Control","value":"max-age=300"}]}]}}
